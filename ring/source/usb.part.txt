@@ -1,0 +1,28 @@
+partdown 3
+part "Sealed USB-C connector" {
+  // rough: simplified contacts; dimensions from the Witacon W0026-6-TM1-W8 drawing, rev. A0
+  bought
+  designation "Witacon 99.W0026-6-TM1-W8, 6-pin USB-C, IPX7"
+  material "304 stainless"
+  color "#c4c7cb"
+  // y = 0 is the face that rests on the lip; the tongue sticks out 0.95 mm in front
+  sketch nose_plan on xz(-0.5 mm) { nose = slot(from: [-2.87 mm, 0], to: [2.87 mm, 0], width: 3.2 mm) }
+  nose = extrude(nose_plan, 0.5 mm)
+  sketch flange_plan on xz(-1.97 mm) { flange = slot(from: [-2.905 mm, 0], to: [2.905 mm, 0], width: 3.86 mm) }
+  flange = extrude(flange_plan, 1.73 mm)
+  sketch seal_plan on xz(-1.61 mm) { seal = slot(from: [-2.88 mm, 0], to: [2.88 mm, 0], width: 4.02 mm) }
+  seal = extrude(seal_plan, 1 mm)
+  sketch can_plan on xz(-5.7 mm) { can = slot(from: [-3.1 mm, 0], to: [3.1 mm, 0], width: 3.42 mm) & rect(12 mm, 4 mm, center: [0, 0.4 mm]) + rect(9.6 mm, 1.6 mm, center: [0, -0.8 mm]) }
+  can = extrude(can_plan, 3.8 mm)
+  sketch tails_plan on xz(-6.9 mm) { tails = repeat(rect(0.6 mm, 0.2 mm, center: [0, -1.54 mm]), at: [[-3 mm, 0], [-1.8 mm, 0], [-0.6 mm, 0], [0.6 mm, 0], [1.8 mm, 0], [3 mm, 0]]) }
+  tails = extrude(tails_plan, 1.4 mm)
+  sketch stakes_plan on xy(-1.2 mm) { stakes = rect(0.4 mm, 1.2 mm, center: [-4.6 mm, 4.55 mm]) + rect(0.4 mm, 1.2 mm, center: [4.6 mm, 4.55 mm]) }
+  stakes = extrude(stakes_plan, 1.09 mm, down: true)
+  sketch mouth_plan on xz { mouth = slot(from: [-2.89 mm, 0], to: [2.89 mm, 0], width: 2.56 mm) }
+  mouth = cut(mouth_plan, depth: 4.9 mm)
+  sketch tongue_plan on xz(-5 mm) { tongue = rect(6.69 mm, 0.7 mm) }
+  tongue = extrude(tongue_plan, 5.95 mm)
+  color tongue "#26282c"
+  color seal "#2f6f9f"
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

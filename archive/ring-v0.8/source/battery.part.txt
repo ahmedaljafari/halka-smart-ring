@@ -1,0 +1,16 @@
+partdown 3
+part "Curved battery" {
+  param size: count = 10 in 7..13 "US size"
+  use liner = part("liner.part", size: size)
+  // rough: generic cell; the real size and capacity come from the supplier's datasheet
+  bought
+  designation "Curved LiPo cell with protection, 1.4 x 5.8 mm, arc of at most 120°"
+  material "LiPo cell" (density: 2000 kg/m3)
+  color "#c9ccd2"
+  let r = liner.liner_r + 0.8 mm
+  // The cell starts after the rigid board under the connector; on US 7–10 the arc is a little shorter
+  let start = max(118 deg, acos(-5.8 mm / (liner.liner_r + 1.5 mm)))
+  sketch cell_plan on xz(-2.9 mm) { cell = stroke([r * cos(start), r * sin(start)], arc([r * cos(238 deg), r * sin(238 deg)], through: [r * cos(180 deg), r * sin(180 deg)]), width: 1.4 mm) }
+  cell = extrude(cell_plan, 5.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,95 @@
+partdown 3
+part "Translucent liner" {
+  material "Biocompatible clear resin" (density: 1180 kg/m3)
+  color "#e2a65a"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12", warning "It is no longer translucent, so the optical sensor needs a separate window"
+
+  // why: seven US sizes, with the standard inner diameters
+  param size: count = 10 in 7..13 "US size"
+  // why: the sealed connector, its board and the back wall need 9.8 mm of depth
+  param width = 9.8 mm in 9.8..10.6 mm "Ring width"
+  param wall = 0.8 mm in 0.7..1.2 mm "Wall on the finger side"
+  // why: safety; a LiPo cell needs about 0.5 mm of free room to swell
+  param room = 2 mm in 2..2.6 mm "Room for the electronics"
+  param rim_t = 1 mm in 1..1.2 mm "Front rim thickness"
+  param gap = 0.1 mm in 0.05..0.2 mm "Glue gap"
+
+  let bore = [17.3 mm, 18.2 mm, 19 mm, 19.8 mm, 20.7 mm, 21.5 mm, 22.3 mm][size - 7]
+  let bore_r = bore / 2
+  let liner_r = bore_r + wall
+  let cavity_r = liner_r + room
+  // Witacon 99.W0026-6-TM1-W8 connector, dimensions from the maker's drawing
+  let board_t = 0.8 mm
+  let board_top = liner_r + 0.05 mm + board_t
+  let usb_z = board_top + 1.64 mm
+  // why: the pulse sensor is 1.4 mm tall plus solder, and a flat part bridges the curved strip.
+  // The maker allows it to be 1.3 to 1.5 mm tall; 1.4 mm under the strip leaves room for the tallest one
+  param strip_gap = 1.4 mm in 1.4..1.5 mm "Room under the strip for the chips"
+  let strip_r = liner_r + strip_gap
+  // The board keeps its length, laid out for a 1.2 mm gap, so every part moves a little towards the connector
+  let strip_turn = 6.2 mm
+  let strip_reach = sqrt(strip_turn * strip_turn + board_top * board_top)
+  let plan_r = liner_r + 1.2 mm
+  let plan_leave = atan2(board_top, strip_turn) - acos((plan_r + 0.25 mm) / strip_reach)
+  let strip_leave = atan2(board_top, strip_turn) - acos((strip_r + 0.25 mm) / strip_reach)
+  let plan_ramp = sqrt(strip_reach * strip_reach - (plan_r + 0.25 mm) * (plan_r + 0.25 mm))
+  let strip_ramp = sqrt(strip_reach * strip_reach - (strip_r + 0.25 mm) * (strip_r + 0.25 mm))
+  let place_k = plan_r / strip_r
+  let place_0 = strip_leave - place_k * plan_leave + (strip_ramp - plan_ramp) / strip_r * 57.29578 deg
+  // Angle of the pulse sensor, at the bottom of the ring
+  let sensor_a = place_0 - place_k * 90 deg
+  let lip = 1.1 mm
+  let collar_d = 3 mm
+  // why: the O-ring is 10.04 x 4.24 mm when fitted; the bore squeezes it about 0.1 mm per side
+  param seal_w = 9.8 mm in 9.7..9.95 mm "Seal bore width"
+  param seal_h = 4.04 mm in 3.98..4.16 mm "Seal bore height"
+  let collar_wall = 0.6 mm
+  let collar_half = (seal_w - seal_h) / 2
+  let collar_h = seal_h + 2 * collar_wall
+  // Rim shoulders: lines tangent to the circle, so the strip and board can pass when closing
+  let side_x = collar_half + collar_h / 2
+  let rim_r = cavity_r - gap
+  let rim_a = atan2(usb_z, side_x) - acos(rim_r / sqrt(side_x * side_x + usb_z * usb_z))
+
+  // The tube that sits on the finger
+  sketch sleeve_plan on xz(-width / 2) { outline = circle(r: liner_r) - circle(r: bore_r) }
+  sleeve = extrude(sleeve_plan, width)
+
+  // The front rim closes the shell and lets the light show
+  sketch rim_plan on xz(width / 2 - rim_t) {
+    ring = circle(r: cavity_r - gap)
+    collar = slot(from: [-collar_half, usb_z], to: [collar_half, usb_z], width: collar_h)
+    shoulders = polygon([[-side_x, usb_z], [side_x, usb_z], [rim_r * cos(rim_a), rim_r * sin(rim_a)], [-rim_r * cos(rim_a), rim_r * sin(rim_a)]])
+    outline = ring + collar + shoulders - circle(r: bore_r)
+  }
+  rim = extrude(rim_plan, rim_t)
+
+  // The collar is one piece with the rim, so the O-ring never sits across a glue joint
+  sketch collar_plan on xz(width / 2 - collar_d) { outline = slot(from: [-collar_half, usb_z], to: [collar_half, usb_z], width: collar_h) - circle(r: bore_r) }
+  collar = extrude(collar_plan, collar_d)
+
+  // The mouth the cable enters through; its lip stops the connector coming out
+  sketch mouth_plan on xz(width / 2) { opening = slot(from: [-2.89 mm, usb_z], to: [2.89 mm, usb_z], width: 2.82 mm) }
+  usb_opening = cut(mouth_plan, depth: collar_d)
+  sketch seal_plan on xz(width / 2 - lip) { seat = slot(from: [-collar_half, usb_z], to: [collar_half, usb_z], width: seal_h) }
+  seal_seat = cut(seal_plan, depth: collar_d - lip)
+
+  // The optical sensor pocket leaves a 0.5 mm window towards the skin
+  frame optic_face = place(origin: [(bore_r + 0.5 mm) * cos(sensor_a), 0, (bore_r + 0.5 mm) * sin(sensor_a)], z: [-cos(sensor_a), 0, -sin(sensor_a)], x: [-sin(sensor_a), 0, cos(sensor_a)])
+  sketch optic_plan on optic_face { // 0.2 mm free around the 2.9 x 4.3 mm sensor, which has square corners
+    pocket = rect(3.3 mm, 4.7 mm, corner: 0.2 mm) }
+  optic_pocket = cut(optic_plan, depth: 3 mm)
+
+  // Rounded edges, so the ring slides over the knuckle
+  soft_front = fillet(edges(near: [0, -width / 2, bore_r]), 0.6 mm)
+  soft_back = fillet(edges(near: [0, width / 2, bore_r]), 0.6 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame world_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame usb_seat = place(origin: [0, lip - width / 2, usb_z], z: [0, 1, 0], x: [1, 0, 0])
+  // 0.12 mm under the strip: 0.05 mm of solder and 0.07 mm for the curve
+  let sensor_r = strip_r - 1.52 mm
+  frame optic_seat = place(origin: [sensor_r * cos(sensor_a), 0, sensor_r * sin(sensor_a)], z: [-cos(sensor_a), 0, -sin(sensor_a)], x: [-sin(sensor_a), 0, cos(sensor_a)])
+  check min_wall >= 0.45 mm
+}

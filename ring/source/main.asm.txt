@@ -1,0 +1,20 @@
+partdown 3
+assembly "Halka smart ring" {
+  param size: count = 10 in 7..13 "US size"
+  use liner = part("liner.part", size: size)
+  use shell = part("shell.part", size: size)
+  use battery = part("battery.part", size: size)
+  use flex = part("flex.part", size: size)
+  use usb = part("usb.part")
+  use optic = part("optic.part")
+
+  joint base = fixed(world, liner.world_seat, same_way: true)
+  // The electronics mount on the liner, then the shell slides on from the back
+  joint cell_place = fixed(liner.seat, battery.seat, same_way: true)
+  joint flex_place = fixed(liner.seat, flex.seat, same_way: true)
+  joint usb_place = fixed(liner.usb_seat, usb.seat, same_way: true)
+  joint optic_place = fixed(liner.optic_seat, optic.seat, same_way: true)
+  joint closing = prismatic(liner.seat, shell.seat, same_way: true, limit: 0..12 mm, at: 0 mm)
+  pose open = [closing: 12 mm]
+  check no_collisions()
+}

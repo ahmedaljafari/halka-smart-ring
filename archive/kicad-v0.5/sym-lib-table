@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "halka")(type "KiCad")(uri "${KIPRJMOD}/halka.kicad_sym")(options "")(descr "Simboluri Halka, din fisele producatorilor"))
+)

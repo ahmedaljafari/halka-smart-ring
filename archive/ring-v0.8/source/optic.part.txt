@@ -1,0 +1,14 @@
+partdown 3
+part "Optical pulse sensor" {
+  // rough: generic PPG module
+  bought
+  designation "PPG module, 2.9 x 4.3 x 1.4 mm"
+  material "Optical module" (density: 2200 kg/m3)
+  color "#23262b"
+  sketch case_plan on xy { case = rect(2.9 mm, 4.3 mm) }
+  case = extrude(case_plan, 1.4 mm, down: true)
+  sketch eyes_plan on case.top { eyes = rect(1.5 mm, 1.2 mm, center: [0, 1 mm]) + rect(1.5 mm, 1.5 mm, center: [0, -1 mm]) }
+  eyes = cut(eyes_plan, depth: 0.1 mm)
+  color eyes.floor "#7ddc8a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

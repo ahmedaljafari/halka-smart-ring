@@ -1,0 +1,99 @@
+partdown 3
+part "Flexible board with chips" {
+  param size: count = 10 in 7..13 "US size"
+  use liner = part("liner.part", size: size)
+  // rough: the chips are package-sized boxes; traces and small parts are missing.
+  // The positions are an estimate for each size, not a designed board
+  bought
+  designation "Custom flexible PCB, 0.25 x 6 mm, with an FR4 stiffener under the connector"
+  material "Polyimide PCB" (density: 1900 kg/m3)
+  color "#14655a"
+  let r = liner.strip_r
+
+  // The strip rises tangentially to the rigid board under the connector
+  let top = liner.board_top
+  let turn_x = liner.strip_turn
+  let outer = r + 0.25 mm
+  let leave = liner.strip_leave
+  // The end of the strip next to the battery
+  let tail = liner.place_0 - liner.place_k * 118 deg
+  let low_x = (r - (top - 0.25 mm) * sin(leave)) / cos(leave)
+  sketch strip_plan on xz(-3 mm) {
+    ring = (circle(r: outer) - circle(r: r)) & turn(rect(40 mm, 60 mm, center: [20 mm, 0]), tail + 90 deg) & turn(rect(40 mm, 60 mm, center: [20 mm, 0]), leave - 90 deg)
+    ramp = polygon([[outer * cos(leave), outer * sin(leave)], [turn_x, top], [5.4 mm, top], [5.4 mm, top - 0.25 mm], [low_x, top - 0.25 mm], [r * cos(leave), r * sin(leave)]])
+    strip = ring + ramp
+  }
+  strip = extrude(strip_plan, 6 mm)
+  // Under the connector the strip is bonded to a rigid plate: 0.8 mm in total, with holes for the legs and pegs
+  frame board_spot = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  sketch board_plan on board_spot {
+    board = rect(11 mm, 5.4 mm, center: [0, 0.9 mm])
+    slots = rect(0.7 mm, 1.6 mm, center: [-4.6 mm, 0.75 mm]) + rect(0.7 mm, 1.6 mm, center: [4.6 mm, 0.75 mm])
+    pegs = circle(d: 1 mm, center: [-2 mm, 0.7 mm]) + circle(d: 1 mm, center: [2 mm, 0.7 mm])
+    outline = board - slots - pegs
+  }
+  board = extrude(board_plan, liner.board_t, down: true)
+
+  // Cell protection transistor
+  let fet_a = liner.place_0 + liner.place_k * [-105.5 deg, -106.0 deg, -106.4 deg, -106.8 deg, -107.2 deg, -107.6 deg, -107.9 deg][size - 7]
+  frame fet_spot = place(origin: [(r + 0.05 mm) * cos(fet_a), 0, (r + 0.05 mm) * sin(fet_a)], z: [-cos(fet_a), 0, -sin(fet_a)], x: [0, 1, 0])
+  sketch fet_plan on fet_spot { chip = rect(2.20 mm, 1.15 mm, center: [[1.45 mm, 1.45 mm, 1.45 mm, -0.55 mm, 1.45 mm, -1.45 mm, -0.55 mm][size - 7], 0]) }
+  fet = extrude(fet_plan, 0.27 mm)
+  // Cell protection
+  let protection_a = liner.place_0 + liner.place_k * [-104.6 deg, -105.1 deg, -105.5 deg, -105.5 deg, -106.4 deg, -106.8 deg, -106.7 deg][size - 7]
+  frame protection_spot = place(origin: [(r + 0.05 mm) * cos(protection_a), 0, (r + 0.05 mm) * sin(protection_a)], z: [-cos(protection_a), 0, -sin(protection_a)], x: [0, 1, 0])
+  sketch protection_plan on protection_spot { chip = rect(1.50 mm, 1.50 mm, center: [[-1.80 mm, -1.75 mm, -1.75 mm, 1.80 mm, -1.70 mm, 1.70 mm, 1.80 mm][size - 7], 0]) }
+  protection = extrude(protection_plan, 0.85 mm)
+  // Temperature sensor, thermally bonded to the liner
+  let temperature_a = liner.place_0 + liner.place_k * [-66.8 deg, -67.8 deg, -68.6 deg, -68.8 deg, -69.6 deg, -70.3 deg, -74.8 deg][size - 7]
+  frame temperature_spot = place(origin: [(r + 0.05 mm) * cos(temperature_a), 0, (r + 0.05 mm) * sin(temperature_a)], z: [-cos(temperature_a), 0, -sin(temperature_a)], x: [0, 1, 0])
+  sketch temperature_plan on temperature_spot { chip = rect(1.49 mm, 0.95 mm, center: [[-1.41 mm, 1.49 mm, 1.79 mm, 1.79 mm, 1.79 mm, 1.79 mm, -1.81 mm][size - 7], 0]) }
+  temperature = extrude(temperature_plan, 1.20 mm)
+  // Motion sensor
+  let imu_a = liner.place_0 + liner.place_k * [-58.6 deg, -56.1 deg, -58.2 deg, -61.2 deg, -57.0 deg, -63.6 deg, -68.8 deg][size - 7]
+  frame imu_spot = place(origin: [(r + 0.05 mm) * cos(imu_a), 0, (r + 0.05 mm) * sin(imu_a)], z: [-cos(imu_a), 0, -sin(imu_a)], x: [0, 1, 0])
+  sketch imu_plan on imu_spot { chip = rect([2.50 mm, 3.00 mm, 3.00 mm, 3.00 mm, 2.50 mm, 3.00 mm, 3.00 mm][size - 7], [3.00 mm, 2.50 mm, 2.50 mm, 2.50 mm, 3.00 mm, 2.50 mm, 2.50 mm][size - 7], center: [[1.30 mm, 1.05 mm, -1.05 mm, -1.05 mm, 1.30 mm, -0.95 mm, 0.95 mm][size - 7], 0]) }
+  imu = extrude(imu_plan, 0.88 mm)
+  // Power and charging
+  let power_a = liner.place_0 + liner.place_k * [-41.1 deg, -40.6 deg, -43.3 deg, -46.7 deg, -41.9 deg, -50.1 deg, -55.7 deg][size - 7]
+  frame power_spot = place(origin: [(r + 0.05 mm) * cos(power_a), 0, (r + 0.05 mm) * sin(power_a)], z: [-cos(power_a), 0, -sin(power_a)], x: [0, 1, 0])
+  sketch power_plan on power_spot { chip = rect(2.50 mm, 2.50 mm, center: [[1.30 mm, -1.30 mm, 1.30 mm, 1.30 mm, -1.30 mm, 1.30 mm, 1.30 mm][size - 7], 0]) }
+  power = extrude(power_plan, 0.55 mm)
+  // Inductor of the 1.8 V supply
+  let coil_a_a = liner.place_0 + liner.place_k * [-45.1 deg, -55.4 deg, -57.6 deg, -36.4 deg, -55.5 deg, -40.5 deg, -56.2 deg][size - 7]
+  frame coil_a_spot = place(origin: [(r + 0.05 mm) * cos(coil_a_a), 0, (r + 0.05 mm) * sin(coil_a_a)], z: [-cos(coil_a_a), 0, -sin(coil_a_a)], x: [0, 1, 0])
+  sketch coil_a_plan on coil_a_spot { chip = rect([0.80 mm, 0.80 mm, 0.80 mm, 1.60 mm, 0.80 mm, 1.60 mm, 0.80 mm][size - 7], [1.60 mm, 1.60 mm, 1.60 mm, 0.80 mm, 1.60 mm, 0.80 mm, 1.60 mm][size - 7], center: [[-0.85 mm, -2.15 mm, 2.15 mm, 1.38 mm, -2.15 mm, 1.38 mm, -0.85 mm][size - 7], 0]) }
+  coil_a = extrude(coil_a_plan, 0.85 mm)
+  // Processor with Bluetooth
+  let cpu_a = liner.place_0 + liner.place_k * [-15.1 deg, -16.7 deg, -19.2 deg, -18.2 deg, -18.9 deg, -25.6 deg, -31.2 deg][size - 7]
+  frame cpu_spot = place(origin: [(r + 0.05 mm) * cos(cpu_a), 0, (r + 0.05 mm) * sin(cpu_a)], z: [-cos(cpu_a), 0, -sin(cpu_a)], x: [0, 1, 0])
+  sketch cpu_plan on cpu_spot { chip = rect([3.23 mm, 3.23 mm, 3.23 mm, 3.23 mm, 2.96 mm, 2.96 mm, 3.23 mm][size - 7], [2.96 mm, 2.96 mm, 2.96 mm, 2.96 mm, 3.23 mm, 3.23 mm, 2.96 mm][size - 7], center: [[0.86 mm, 0.86 mm, -0.94 mm, 0.86 mm, 1.03 mm, 1.03 mm, 0.86 mm][size - 7], 0]) }
+  cpu = extrude(cpu_plan, 0.45 mm)
+  // 32 MHz crystal
+  let crystal_a = liner.place_0 + liner.place_k * [0.1 deg, -2.1 deg, -5.2 deg, -4.6 deg, -4.8 deg, -11.9 deg, -18.7 deg][size - 7]
+  frame crystal_spot = place(origin: [(r + 0.05 mm) * cos(crystal_a), 0, (r + 0.05 mm) * sin(crystal_a)], z: [-cos(crystal_a), 0, -sin(crystal_a)], x: [0, 1, 0])
+  sketch crystal_plan on crystal_spot { chip = rect([2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm][size - 7], [1.60 mm, 1.60 mm, 1.60 mm, 1.60 mm, 1.60 mm, 1.60 mm, 1.60 mm][size - 7], center: [[1.55 mm, -1.55 mm, -1.55 mm, -1.60 mm, -1.50 mm, 1.50 mm, -1.50 mm][size - 7], 0]) }
+  crystal = extrude(crystal_plan, 0.55 mm)
+  // Processor inductor
+  let coil_b_a = liner.place_0 + liner.place_k * [-18.7 deg, -0.7 deg, -21.2 deg, -29.6 deg, -21.2 deg, -29.1 deg, -20.6 deg][size - 7]
+  frame coil_b_spot = place(origin: [(r + 0.05 mm) * cos(coil_b_a), 0, (r + 0.05 mm) * sin(coil_b_a)], z: [-cos(coil_b_a), 0, -sin(coil_b_a)], x: [0, 1, 0])
+  sketch coil_b_plan on coil_b_spot { chip = rect([0.80 mm, 0.80 mm, 0.80 mm, 1.60 mm, 0.80 mm, 0.80 mm, 1.60 mm][size - 7], [1.60 mm, 1.60 mm, 1.60 mm, 0.80 mm, 1.60 mm, 1.60 mm, 0.80 mm][size - 7], center: [[-1.65 mm, 2.15 mm, 1.65 mm, -1.02 mm, -1.35 mm, -1.35 mm, 1.38 mm][size - 7], 0]) }
+  coil_b = extrude(coil_b_plan, 0.85 mm)
+  // Ceramic antenna; it has 5.4 x 5 mm without copper around it
+  let antenna_a = liner.place_0 + liner.place_k * [25.1 deg, 27.0 deg, 22.0 deg, 21.9 deg, 18.6 deg, 13.4 deg, 6.8 deg][size - 7]
+  frame antenna_spot = place(origin: [(r + 0.05 mm) * cos(antenna_a), 0, (r + 0.05 mm) * sin(antenna_a)], z: [-cos(antenna_a), 0, -sin(antenna_a)], x: [0, 1, 0])
+  sketch antenna_plan on antenna_spot { chip = rect(1.60 mm, 3.20 mm, center: [[2.10 mm, 2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm, 2.00 mm][size - 7], 0]) }
+  antenna = extrude(antenna_plan, 0.55 mm)
+  color board "#c9b458"
+  color fet "#23262b"
+  color protection "#23262b"
+  color temperature "#c9743f"
+  color imu "#23262b"
+  color power "#23262b"
+  color coil_a "#7b7f86"
+  color cpu "#23262b"
+  color crystal "#c9ccd2"
+  color coil_b "#7b7f86"
+  color antenna "#f1efe8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

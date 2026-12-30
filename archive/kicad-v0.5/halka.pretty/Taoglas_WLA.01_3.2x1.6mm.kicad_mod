@@ -1,0 +1,292 @@
+(footprint "Taoglas_WLA.01_3.2x1.6mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Antena WLA.01, fisa SPE-11-8-146-V, capitolele 4.2-4.4. Zona fara cupru 5,4x5 mm pe toate straturile. C36 se lipeste pe capatul pinului 3")
+	(tags "halka")
+	(property "Reference" "REF**"
+		(at 0 -1.5 0)
+		(layer "F.SilkS")
+		(uuid "3fe071e4-681a-5c8b-b90a-b902bb8ca038")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(property "Value" "Taoglas_WLA.01_3.2x1.6mm"
+		(at 0 1.5 0)
+		(layer "F.Fab")
+		(uuid "69fe07ee-d2b9-57df-a098-757140bfb48d")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.taoglas.com/datasheets/WLA.01.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7304535e-03b6-516b-9c77-83918614bb21")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f47de310-6ae1-512e-b839-0562c61ab6b4")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.2 -1)
+		(end 3.2 -1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "9a2601dc-8a9d-5b87-ad8e-dd29f34c942a")
+	)
+	(fp_line
+		(start -2.3 -0.9)
+		(end 1.9 -0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4c0db6cd-ce8a-569d-998e-aefe34924934")
+	)
+	(fp_line
+		(start -2.3 0.9)
+		(end -2.3 -0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "16aaf454-d768-54fa-adc1-25290064c07a")
+	)
+	(fp_line
+		(start 1.9 -0.9)
+		(end 1.9 0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5432dd30-dde4-53fb-b4df-6ca8f39a1039")
+	)
+	(fp_line
+		(start 1.9 0.9)
+		(end -2.3 0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d047dec1-46f7-5fff-b956-b627e568af7a")
+	)
+	(fp_line
+		(start -1.6 -0.8)
+		(end 1.6 -0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4ec7c8ab-341e-56fd-96b7-1498175af22c")
+	)
+	(fp_line
+		(start -1.6 0.8)
+		(end -1.6 -0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9a102be7-3ea6-5341-abe0-b41a57af540c")
+	)
+	(fp_line
+		(start 1.6 -0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3ccc7ae4-4afc-5fbe-b747-62ca49a0f89a")
+	)
+	(fp_line
+		(start 1.6 0.8)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e07c13e9-3f73-5543-8e5c-1967c0f8ba6c")
+	)
+	(fp_text user "marginea placii"
+		(at 0.5 -1.25 0)
+		(layer "Dwgs.User")
+		(uuid "b8216f30-1f3b-58c8-9466-6c29eb9d6cb1")
+		(effects
+			(font
+				(size 0.3 0.3)
+				(thickness 0.04)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "240a525a-f292-5d82-bf53-37d7bbf7f627")
+		(effects
+			(font
+				(size 0.35 0.35)
+				(thickness 0.05)
+			)
+		)
+	)
+	(pad "" smd rect
+		(at -1.6 -0.55)
+		(size 0.35 0.45)
+		(layers "F.Paste")
+		(uuid "bc36a6f9-2488-55b5-a287-04de3a4d3772")
+	)
+	(pad "" smd rect
+		(at -1.6 0.5)
+		(size 0.35 0.55)
+		(layers "F.Paste")
+		(uuid "e5ab9ba1-2f65-572f-b673-4fad526b79a1")
+	)
+	(pad "" smd rect
+		(at 1.6 0)
+		(size 0.35 1.55)
+		(layers "F.Paste")
+		(uuid "01c0cf23-9486-5bce-bd26-a14900a3ed7c")
+	)
+	(pad "1" smd rect
+		(at -1.8 0.5)
+		(size 0.8 0.6)
+		(layers "F.Cu" "F.Mask")
+		(uuid "06033a30-8821-596a-aa5b-72ef31471912")
+	)
+	(pad "2" smd rect
+		(at -1.6 -0.5)
+		(size 0.4 0.6)
+		(layers "F.Cu" "F.Mask")
+		(uuid "280b4195-86d8-51f4-9c72-56b04eac4cc6")
+	)
+	(pad "3" smd custom
+		(at 1.6 0)
+		(size 0.4 0.4)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.2 -0.8) (xy 0.2 -0.8) (xy 0.2 -0.25) (xy 0.6 -0.25) (xy 0.6 -0.3) (xy 1.1 -0.3) (xy 1.1 0.3)
+					(xy 0.6 0.3) (xy 0.6 0.25) (xy 0.2 0.25) (xy 0.2 0.8) (xy -0.2 0.8)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "6caedd7e-4af9-5682-bd94-70529b428e28")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu" "In5.Cu" "In6.Cu"
+			"In7.Cu" "In8.Cu" "In9.Cu" "In10.Cu" "In11.Cu" "In12.Cu" "In13.Cu" "In14.Cu"
+			"In15.Cu" "In16.Cu" "In17.Cu" "In18.Cu" "In19.Cu" "In20.Cu" "In21.Cu"
+			"In22.Cu" "In23.Cu" "In24.Cu" "In25.Cu" "In26.Cu" "In27.Cu" "In28.Cu"
+			"In29.Cu" "In30.Cu"
+		)
+		(uuid "10e7ca2b-d3dc-5615-9b2a-6a9c9af1506d")
+		(name "WLA01 intre pini")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.1)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -2.2 -0.2) (xy -1.4 -0.2) (xy -1.4 0.2) (xy -2.2 0.2)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu" "In3.Cu" "In4.Cu" "In5.Cu" "In6.Cu"
+			"In7.Cu" "In8.Cu" "In9.Cu" "In10.Cu" "In11.Cu" "In12.Cu" "In13.Cu" "In14.Cu"
+			"In15.Cu" "In16.Cu" "In17.Cu" "In18.Cu" "In19.Cu" "In20.Cu" "In21.Cu"
+			"In22.Cu" "In23.Cu" "In24.Cu" "In25.Cu" "In26.Cu" "In27.Cu" "In28.Cu"
+			"In29.Cu" "In30.Cu"
+		)
+		(uuid "ac04daf7-cd57-54bc-8be2-b0445d70eb96")
+		(name "WLA01 fara cupru")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.1)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -1.4 -0.8) (xy 3.2 -0.8) (xy 3.2 1.4) (xy 2.2 1.4) (xy 2.2 4.2) (xy -2.2 4.2) (xy -2.2 0.8)
+				(xy -1.4 0.8)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

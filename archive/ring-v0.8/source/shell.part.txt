@@ -1,0 +1,67 @@
+partdown 3
+part "Outer shell" {
+  // why: the shell touches the neighbouring fingers, so it needs skin-contact resin too
+  material "Biocompatible tough resin" (density: 1180 kg/m3)
+  color "#67666a"
+  made by print(process: "SLA")
+  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "DMLS"), material "Titanium", warning "Metal shields the Bluetooth antenna, so it needs an antenna slot"
+
+  param size: count = 10 in 7..13 "US size"
+  use liner = part("liner.part", size: size)
+  // why: strength in a 50 N squeeze; do not thin it without a new test
+  param skin = 1.6 mm in 1.6..2.2 mm "Outer wall"
+  param roof = 0.9 mm in 0.9..1.4 mm "Roof above the collar"
+  param back = 1.2 mm in 1.2..1.3 mm "Back wall"
+  param crest_half = 6.5 mm in 6.5..7 mm "Half the crest width"
+  let width = liner.width
+  let gap = liner.gap
+  let outer_r = liner.cavity_r + skin
+  let crest_z = liner.usb_z + liner.collar_h / 2 + gap + roof
+  // The crest shoulders are tangent to the circle
+  let reach = sqrt(crest_half * crest_half + crest_z * crest_z)
+  let touch = atan2(crest_z, crest_half) - acos(outer_r / reach)
+  let tx = outer_r * cos(touch)
+  let tz = outer_r * sin(touch)
+
+  // The round band that grows into a slightly domed crest
+  sketch body_plan on xz(-width / 2) {
+    band = circle(r: outer_r)
+    crest = path([crest_half, crest_z], arc([-crest_half, crest_z], through: [0, crest_z + 0.35 mm]), line([-tx, tz]), line([0, 0]), line([tx, tz]))
+    outline = round(band + crest, 3 mm)
+  }
+  body = extrude(body_plan, width)
+
+  // Soft edges: rounder at the back, tighter at the front, next to the rim
+  soft_back = fillet(edges(body.start, body.sides), 1.3 mm)
+  soft_front = fillet(edges(body.end, body.sides), 0.5 mm)
+
+  let side_x = liner.side_x + 1.2 * gap
+  let port_a = atan2(liner.usb_z, side_x) - acos(liner.cavity_r / sqrt(side_x * side_x + liner.usb_z * liner.usb_z))
+  // Room for the electronics: the strip, the rigid board under the connector and the back of the connector
+  sketch cavity_plan on xz(width / 2) {
+    chamber = circle(r: liner.cavity_r)
+    port = slot(from: [-2.95 mm, liner.usb_z], to: [2.95 mm, liner.usb_z], width: 3.9 mm)
+    legs = rect(10 mm, 1.8 mm, center: [0, liner.usb_z - 0.9 mm])
+    shoulders = polygon([[-side_x, liner.usb_z], [side_x, liner.usb_z], [liner.cavity_r * cos(port_a), liner.cavity_r * sin(port_a)], [-liner.cavity_r * cos(port_a), liner.cavity_r * sin(port_a)]])
+    outline = chamber + port + legs + shoulders
+  }
+  cavity = cut(cavity_plan, depth: width - back)
+
+  // Seat for the collar: the shell is glued to it over a 3 mm depth
+  sketch collar_plan on xz(width / 2) { outline = slot(from: [-liner.collar_half, liner.usb_z], to: [liner.collar_half, liner.usb_z], width: liner.collar_h + 2 * gap) }
+  collar_seat = cut(collar_plan, depth: liner.collar_d + 0.4 mm)
+
+  // The back wall slides over the liner
+  sketch bore_plan on xz(-width / 2) { outline = circle(r: liner.liner_r + gap) }
+  bore = cut(bore_plan)
+  // The chamfer holds the epoxy bead that seals the back
+  back_seal = chamfer(edges(bore.walls, body.start), 0.4 mm)
+
+  // why: the emergency cutting spot, away from the battery; do not move it to the left
+  sketch mark_plan on xz { mark = turn(rect(0.6 mm, 0.8 mm, center: [outer_r, 0]), -50 deg) }
+  cutting_mark = cut(mark_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  check min_wall >= 0.5 mm
+}

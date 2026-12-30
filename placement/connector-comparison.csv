@@ -1,0 +1,8 @@
+﻿Connector,Mounting,Waterproof,Total depth (mm),Room in the old ring (mm),Difference (mm),Body height (mm),Maximum width (mm),Fits the old 8.6 mm ring,Fits the new 9.8 mm ring,Drawing
+GCT USB4135-GF-A,on board,no,6.90,7.40,0.50,3.16,11.14,borderline: almost zero clearance at the corners,not checked,https://gct.co/files/drawings/usb4135.pdf
+GCT USB4125,"on board, legs through board",no,6.80,7.40,0.60,3.16,not read,not on the flexible strip: needs holes and a rigid board,not checked,https://gct.co/files/drawings/usb4125.pdf
+GCT USB4515,"in cut-out, 0.8 mm board",no,7.50,7.40,-0.10,3.16,11.24,no,not checked,https://gct.co/files/drawings/usb4515.pdf
+Witacon 99.W0026-6-TM1-W8,"on 0.8 mm board, legs through board",IPX7,7.85,7.40,-0.45,3.86,10.04,no,"yes, the ring was redesigned around it",https://www.witacon.com/files/20250219/EN-W0026-6-TM1-W8-TYPE-C-2_0-6PIN-RECEPTACLE-TOP-MOUNT-SINGLE-ROW-SMTCH1_64MML6_65MM-IP67-WATERPROOF.pdf
+TE 2495702-1,offset,IPX7,8.60,7.40,-1.20,4.61,9.99,no,not checked,https://www.te.com/en/product-2495702-1.html
+TE 2495703-1,in cut-out,IPX7,9.05,7.40,-1.65,4.76,11.60,no,not checked,https://www.te.com/en/product-2495703-1.html
+GCT USB4715,"in cut-out, 0.8 mm board",IP67,9.05,7.40,-1.65,4.76,11.60,no,not checked,https://gct.co/files/drawings/usb4715.pdf

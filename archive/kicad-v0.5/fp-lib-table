@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "halka")(type "KiCad")(uri "${KIPRJMOD}/halka.pretty")(options "")(descr "Amprente Halka, din fisele producatorilor"))
+)
