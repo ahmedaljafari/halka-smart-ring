@@ -19,7 +19,7 @@ Halka is a design for a smart ring in US sizes 7 to 13. It has pulse, movement a
 | Boards | trial | US 8 to 13 fully routed, 47 of 47 nets. No US 7 board yet |
 | Battery | specification | No cell chosen or tested |
 
-Ring 0.9 has a wider 2.0 mm bend beside the connector. The newest US 8 to 11 boards are fitted to it: no parts or vias sit in the bend. US 12 and 13 have none there either, but keep their earlier routing, with some traces crossing the bend at an angle. No maker has confirmed the bend yet, and the antenna has not been simulated.
+Ring 0.9 has a wider 2.0 mm bend beside the connector. The newest boards, US 8 to 13, are fitted to it: no parts or vias sit in the bend, and only straight traces and the ground plane cross it. No maker has confirmed the bend yet, and the antenna has not been simulated.
 
 ![Boards before and after fitting the bend](routing-bend-2.0/bend-before-after.png)
 
@@ -29,9 +29,9 @@ Ring 0.9 has a wider 2.0 mm bend beside the connector. The newest US 8 to 11 boa
 |---|---|
 | [ring](ring/) | Ring 0.9: STEP and STL per size, with sources in `ring/source` |
 | [kicad](kicad/) | Schematic, symbols, footprints and simple 3D part models |
-| [routing-bend-2.0](routing-bend-2.0/) | **Newest routed trial boards, US 8 to 11**, for ring 0.9. [Report](routing-bend-2.0/report.md) |
+| [routing-bend-2.0](routing-bend-2.0/) | **Newest routed trial boards, US 8 to 13**, for ring 0.9. [Report](routing-bend-2.0/report.md) |
 | [placement-0.3](placement-0.3/) | Part placement for those boards. Earlier: [placement-0.2](placement-0.2/), [placement](placement/) |
-| [routing-trial](routing-trial/) and `routing-trial-US..` | Earlier routed boards. Use US 12 and 13 from here; US 8 to 11 match ring 0.8. [Summary](routing-summary.md) |
+| [routing-trial](routing-trial/) and `routing-trial-US..` | Earlier routed boards, for history. [Summary](routing-summary.md) |
 | [pcb-3d](pcb-3d/) | 3D model of the US 10 board, before routing |
 | [ring-fit](ring-fit/), [bend-study](bend-study/) | Fit checks and the bend study |
 | [seal-test](seal-test/), [sensor-test](sensor-test/) | Small print tests, no electronics needed |

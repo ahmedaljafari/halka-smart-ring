@@ -1,6 +1,6 @@
 # Halka trial routing, all sizes (US 8 to US 13)
 
-> **Newer boards for ring 0.9 (US 8 to 11), 31 December 2026:** see `routing-bend-2.0/report.md`. The US 8 to 11 boards below match ring 0.8.
+> **Newer boards for ring 0.9 (US 8 to 13), 31 December 2026:** see `routing-bend-2.0/report.md`. The boards below are the earlier versions.
 
 **Result: all six sizes route completely on 4 copper layers with the same rules.** These are feasibility tests, not boards to order. US 7 is still set aside.
 

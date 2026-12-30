@@ -2,7 +2,7 @@
 
 **Result: the tight bend can grow from about 1.2-1.5 mm to 2.0 mm inner radius in every size, with the outside of the ring unchanged.** **Applied on 30 December 2026 as ring 0.9**, in `ring/` and on the 3D page. The old version is in `ring-v0.8/`. The boards are unchanged and still match the 0.8 bend, so US 8, 9 and 10 need the part moves below before they fit 0.9.
 
-**Done, 31 December 2026:** the parts and vias on US 8 to 11 were moved on copies. See `routing-bend-2.0/report.md`.
+**Done, 31 December 2026:** the parts and vias on US 8 to 11 were moved on copies, and US 12 and 13 were rerouted with straight traces in the bend. See `routing-bend-2.0/report.md`.
 
 ## What changes in the ring
 - The strip leaves the rigid board with 0.3 mm flat, then a round 2.0 mm bend, then a straight ramp.
