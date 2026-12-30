@@ -1771,7 +1771,7 @@
 			(uuid "6f89c7cd-8269-48a8-8c43-c3d9c810c9d1")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/BQ25120A_DSBGA-25.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/BQ25120A_DSBGA-25.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2545,7 +2545,7 @@
 			(uuid "70a2bd9c-473c-4f23-882e-a16921ded230")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/TMP117_DSBGA-6.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/TMP117_DSBGA-6.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2935,7 +2935,7 @@
 			(uuid "0da01c69-f930-44f8-9f75-110ad5cd1932")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/CSD83325L_PicoStar-6.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/CSD83325L_PicoStar-6.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3442,7 +3442,7 @@
 			(uuid "35f5f39f-d906-4dab-9ba8-73638bbaecb0")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/MAXM86161_OLGA-14.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/MAXM86161_OLGA-14.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4005,7 +4005,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/WLA01_antenna.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/WLA01_antenna.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4575,7 +4575,7 @@
 			(uuid "5587f52e-b572-41ae-a66a-1560ba32f7fc")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/nRF52832_WLCSP-50.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/nRF52832_WLCSP-50.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6277,7 +6277,7 @@
 			(uuid "492ce116-e679-4db1-9f1a-c25fa7c314de")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/D5V0S1US2LP_DFN1006.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/D5V0S1US2LP_DFN1006.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9779,7 +9779,7 @@
 			(uuid "be32fbe9-9e68-4882-bcd0-7787459c3007")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/Witacon_W0026-6-TM1-W8.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/Witacon_W0026-6-TM1-W8.step"
 			(offset
 				(xyz 0 -2 1.64)
 			)
@@ -9790,7 +9790,7 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../../../kicad/halka.3dshapes/FR4_stiffener_11x5.4.step"
+		(model "${KIPRJMOD}/../kicad/halka.3dshapes/FR4_stiffener_11x5.4.step"
 			(offset
 				(xyz 0 0 0)
 			)

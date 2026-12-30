@@ -19,7 +19,9 @@ Halka is a design for a smart ring in US sizes 7 to 13. It has pulse, movement a
 | Boards | trial | US 8 to 13 fully routed, 47 of 47 nets. No US 7 board yet |
 | Battery | specification | No cell chosen or tested |
 
-The boards still match ring 0.8. Ring 0.9 has a wider 2.0 mm bend beside the connector, so some parts or vias on US 8 to 11 must move first. No maker has confirmed the bend yet.
+Ring 0.9 has a wider 2.0 mm bend beside the connector. The newest US 8 to 11 boards are fitted to it: no parts or vias sit in the bend. US 12 and 13 have none there either, but keep their earlier routing, with some traces crossing the bend at an angle. No maker has confirmed the bend yet, and the antenna has not been simulated.
+
+![Boards before and after fitting the bend](routing-bend-2.0/bend-before-after.png)
 
 ## What is in here
 
@@ -27,8 +29,9 @@ The boards still match ring 0.8. Ring 0.9 has a wider 2.0 mm bend beside the con
 |---|---|
 | [ring](ring/) | Ring 0.9: STEP and STL per size, with sources in `ring/source` |
 | [kicad](kicad/) | Schematic, symbols, footprints and simple 3D part models |
-| [placement-0.2](placement-0.2/), [placement](placement/) | Part placement per size |
-| [routing-trial](routing-trial/) and `routing-trial-US..` | Routed trial boards: US 10, then the other sizes. [Summary](routing-summary.md) |
+| [routing-bend-2.0](routing-bend-2.0/) | **Newest routed trial boards, US 8 to 11**, for ring 0.9. [Report](routing-bend-2.0/report.md) |
+| [placement-0.3](placement-0.3/) | Part placement for those boards. Earlier: [placement-0.2](placement-0.2/), [placement](placement/) |
+| [routing-trial](routing-trial/) and `routing-trial-US..` | Earlier routed boards. Use US 12 and 13 from here; US 8 to 11 match ring 0.8. [Summary](routing-summary.md) |
 | [pcb-3d](pcb-3d/) | 3D model of the US 10 board, before routing |
 | [ring-fit](ring-fit/), [bend-study](bend-study/) | Fit checks and the bend study |
 | [seal-test](seal-test/), [sensor-test](sensor-test/) | Small print tests, no electronics needed |
@@ -40,7 +43,7 @@ The boards open in KiCad 10. Keep the folder layout, because the boards load par
 
 ## What is in the video
 
-The board section shows the real routed US 10 trial layout. The first scenes and the closing card are an earlier concept: their green board is decorative, and the gold skin contacts are no longer in the design.
+The board section shows the real routed US 10 trial layout, in its earlier version. The first scenes and the closing card are an earlier concept: their green board is decorative, and the gold skin contacts are no longer in the design.
 
 ## Safety
 
